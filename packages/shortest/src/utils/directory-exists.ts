@@ -1,10 +1,9 @@
-import { constants } from "fs";
 import * as fs from "fs/promises";
 
-export const directoryExists = async (path: string) => {
+export const directoryExists = async (path: string): Promise<boolean> => {
   try {
-    await fs.access(path, constants.F_OK);
-    return true;
+    const stats = await fs.stat(path);
+    return stats.isDirectory();
   } catch {
     return false;
   }
